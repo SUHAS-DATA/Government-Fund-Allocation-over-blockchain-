@@ -649,10 +649,26 @@ body.dark-theme .financial-year-selector {
   transition: all 250ms ease;
 }
 
-.fund-flow-node:hover .fund-flow-circle {
+.fund-flow-node:hover .fund-flow-circle,
+.fund-flow-node.active .fund-flow-circle {
   background-color: #006B4F;
   color: #FFFFFF;
   transform: translateY(-2px);
+}
+
+.fund-flow-node.active .fund-flow-circle {
+  box-shadow: 0 0 0 6px rgba(0, 107, 79, 0.15), 0 4px 12px rgba(0, 107, 79, 0.28);
+  transform: scale(1.08);
+}
+
+.fund-flow-node.active .fund-flow-node-title {
+  color: #006B4F;
+  font-weight: 800;
+}
+
+.fund-flow-node.active .fund-flow-node-desc {
+  color: #006B4F;
+  font-weight: 600;
 }
 
 .fund-flow-node-title {
@@ -1237,9 +1253,26 @@ body.dark-theme .fund-flow-circle {
 }
 
 [data-theme="dark"] .fund-flow-node:hover .fund-flow-circle,
-body.dark-theme .fund-flow-node:hover .fund-flow-circle {
+body.dark-theme .fund-flow-node:hover .fund-flow-circle,
+[data-theme="dark"] .fund-flow-node.active .fund-flow-circle,
+body.dark-theme .fund-flow-node.active .fund-flow-circle {
   background-color: #6366F1;
   color: #FFFFFF;
+}
+
+[data-theme="dark"] .fund-flow-node.active .fund-flow-circle,
+body.dark-theme .fund-flow-node.active .fund-flow-circle {
+  box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.22), 0 4px 14px rgba(99, 102, 241, 0.35);
+}
+
+[data-theme="dark"] .fund-flow-node.active .fund-flow-node-title,
+body.dark-theme .fund-flow-node.active .fund-flow-node-title {
+  color: #A5B4FC;
+}
+
+[data-theme="dark"] .fund-flow-node.active .fund-flow-node-desc,
+body.dark-theme .fund-flow-node.active .fund-flow-node-desc {
+  color: #818CF8;
 }
 
 [data-theme="dark"] .fund-flow-node-title,

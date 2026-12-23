@@ -880,7 +880,7 @@ const StateDashboard = () => {
 
                 <div className="fund-flow-connector" />
 
-                <div className="fund-flow-node">
+                <div className="fund-flow-node active">
                   <div className="fund-flow-circle">02</div>
                   <div className="fund-flow-node-title">State Receipt</div>
                   <div className="fund-flow-node-desc">State Account Credit</div>

@@ -775,7 +775,7 @@ const AdminDashboard = () => {
               </div>
 
               <div className="fund-flow-wrapper">
-                <div className="fund-flow-node">
+                <div className="fund-flow-node active">
                   <div className="fund-flow-circle">01</div>
                   <div className="fund-flow-node-title">Central Government</div>
                   <div className="fund-flow-node-desc">Union Budget & Planning</div>
