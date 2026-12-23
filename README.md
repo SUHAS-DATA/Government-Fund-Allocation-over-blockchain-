@@ -17,7 +17,7 @@ A next-generation, multi-tier, decentralized governance and public financial man
 ## 📑 Table of Contents
 
 - [🌟 System Highlights & Key Features](#-system-highlights--key-features)
-- [🏗️ Architectural Architecture & Data Flow](#️-architectural-architecture--data-flow)
+- [🏗️ System Architecture & Data Flow](#️-system-architecture--data-flow)
 - [🌐 Multi-Portal Architecture](#-multi-portal-architecture)
 - [⛓️ Smart Contract & Sepolia Testnet Details](#️-smart-contract--sepolia-testnet-details)
 - [📂 Project Directory Structure](#-project-directory-structure)
@@ -51,7 +51,7 @@ A next-generation, multi-tier, decentralized governance and public financial man
 
 ---
 
-## 🏗️ Architectural Architecture & Data Flow
+## 🏗️ System Architecture & Data Flow
 
 The platform utilizes a **Hybrid On-Chain / Off-Chain Architecture**:
 - **On-Chain (Ethereum EVM)**: Enforces financial ceilings, multi-tier balances, escrow locks, role verification, and SHA-256 evidence integrity digests.
@@ -99,10 +99,9 @@ flowchart TD
     ST & DA --> P2
     CO --> P3
     CZ --> P4
-    AU --> P5
 
-    P1 & P2 & P3 & P4 & P5 --> API
-    P1 & P2 & P3 & P4 & P5 <--> WS
+    P1 & P2 & P3 & P4 --> API
+    P1 & P2 & P3 & P4 <--> WS
 
     API --> BCS
     API --> QRS
@@ -126,7 +125,7 @@ The frontend is dynamically compartmentalized into **4 distinct dedicated portal
 |:---|:---|:---|
 | **`ADMIN`** | Cabinet Secretariat, Super Admin, Ministry of Finance | Scheme Creation, FY Budget Allocation, Department Ceilings, Fund Devolution to States, User Management, Global Monitoring |
 | **`FIELD`** | State Treasuries, District Implementing Agencies (DRDA) | State Fund Receipt, District Sub-Allocations, Project Setup, Contractor Tendering, Physical Milestone Inspection, Escrow Release |
-| **`CONTRACTOR`** | Registered Concessionaires & Infrastructure Vendors | Vendor Registration, KYC Submission (GST/PAN/License), Tender Acceptance, QR Access, Milestone Proof Upload (Geo-Photos, Invoices), Payment Claims |
+| **`CONTRACTOR`** | Registered Concessionaires & Infrastructure Vendors | Vendor Registration, KYC Submission (GST/PAN/License), Tender Acceptance, QR Access, Phase Fund Requests, Milestone Completion Proof Upload (Bills, Photos, Videos, Docs), Payment Claims |
 | **`PUBLIC`** | Citizens, Media, Civic Watchdogs *(No Login Required)* | National Scheme Explorer, District Expenditure Ledgers, Universal QR Code Scanner (`/verify/:qrId`), Public Grievance Filing & Tracking |
 
 > **Dynamic Switcher**: In development or unified hosting, navigate to any portal via query parameter (e.g. `http://localhost:5173/?portal=CONTRACTOR` or `?portal=FIELD`).
@@ -168,13 +167,16 @@ GOVTFUND/
 │   ├── auth_middleware.py         # JWT tokens & RBAC route security decorators
 │   ├── bank_account_service.py    # Masked bank accounts & escrow validation
 │   ├── blockchain_service.py      # Web3.py wrapper for smart contract transactions
+│   ├── cache_service.py           # In-memory response caching & invalidation helper
 │   ├── database.py                # MongoDB connections, indexes, and BSON serialization
 │   ├── qr_service.py              # QR code generation & public verification handler
 │   ├── realtime_manager.py        # WebSocket multi-client synchronization hub
 │   ├── reconciliation_service.py  # Ledger verification and escrow balance reconciliation
+│   ├── reset_data.py              # Safe reset utility for development/staging/production data
 │   ├── seed_data.py               # Automated database seed (Users, Schemes, Projects)
 │   ├── simulate_real_example.py   # Full 7-stage end-to-end execution simulation script
 │   ├── simulate_live_project.py   # Live project lifecycle test simulation
+│   ├── wsgi.py                    # WSGI compatibility entrypoint
 │   ├── config/
 │   │   ├── contract_info.hosted.json  # Verified Sepolia contract address & ABI
 │   │   └── contract_info.json         # Local Ganache/Hardhat contract configuration
@@ -190,7 +192,7 @@ GOVTFUND/
 │   │   ├── public_routes.py       # Open public ledger, QR verification & grievances
 │   │   ├── state_routes.py        # State treasury allocations to district agencies
 │   │   └── transaction_routes.py  # Virtual bank accounts & transaction ledger
-│   ├── tests/                     # 17 comprehensive test suites (Phase 1 to 5)
+│   ├── tests/                     # 23 comprehensive test suites (Phase 1 to 5 & workflow checks)
 │   ├── requirements.txt           # Python backend dependencies
 │   └── Procfile                   # Cloud web process entrypoint for Render
 ├── blockchain/
@@ -208,14 +210,16 @@ GOVTFUND/
 │   │   ├── context/               # Global state (Auth, Theme, Realtime, Notifications)
 │   │   ├── pages/
 │   │   │   ├── admin/             # Central Admin & Monitoring dashboards
+│   │   │   ├── common/            # Shared pages (profile, notifications, etc.)
 │   │   │   ├── contractor/        # Contractor KYC, assigned projects & payment claims
+│   │   │   ├── department/        # Department dashboard views
 │   │   │   ├── district/          # District Agency projects, tenders & verification
 │   │   │   ├── finance/           # Finance Ministry fund release dashboards
 │   │   │   ├── portals/           # Dedicated portal login & landing pages
 │   │   │   ├── public/            # Citizen Explorer, QR Verification & Grievances
 │   │   │   └── state/             # State Treasury received funds & sub-allocations
 │   │   ├── services/              # Axios REST API gateway & Web3 client wrappers
-│   │   └── index.css              # Cyberpunk-GovTech glassmorphism design system
+│   │   └── index.css              # Modern GovTech design system (Dark/Light modes)
 │   ├── package.json               # React 18, Vite & dependencies
 │   ├── vercel.json                # Vercel deployment & cache optimization configuration
 │   └── vite.config.js             # Vite configuration with host bindings
@@ -421,7 +425,7 @@ This automated simulation script executes:
 7. Physical inspection verification and automated escrow fund release.
 8. Citizen QR code verification and public grievance lodging.
 
-### Comprehensive Test Suites (17 Suites)
+### Comprehensive Test Suites (23 Suites)
 Execute the complete test suite:
 ```bash
 cd backend
