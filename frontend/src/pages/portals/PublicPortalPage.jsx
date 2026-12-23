@@ -783,63 +783,7 @@ const PublicPortalPage = () => {
                 </div>
               </div>
 
-              {/* CARD 4: Physical Progress */}
-              <div
-                className="super-admin-operation-card card-border-teal"
-                onClick={() => setTab('progress')}
-                id="public-card-progress"
-              >
-                <div className="card-top-row">
-                  <span className="card-category-heading">PROJECT PROGRESS</span>
-                  <div className="card-mono-icon-container icon-box-teal">
-                    <TrendingUp size={22} />
-                  </div>
-                </div>
-                <div className="card-content-body">
-                  <div className="card-large-title">
-                    Civil Milestones
-                  </div>
-                  <div className="card-description-text">
-                    Physical site engineering completion status across districts
-                  </div>
-                </div>
-                <div className="card-bottom-row">
-                  <div className="card-action-link">
-                    <span>View Progress</span>
-                    <ArrowRight size={14} className="action-arrow" />
-                  </div>
-                </div>
-              </div>
-
-              {/* CARD 5: Payment Records */}
-              <div
-                className="super-admin-operation-card card-border-green"
-                onClick={() => setTab('explorer')}
-                id="public-card-explorer"
-              >
-                <div className="card-top-row">
-                  <span className="card-category-heading">PAYMENT RECORDS</span>
-                  <div className="card-mono-icon-container icon-box-green">
-                    <Activity size={22} />
-                  </div>
-                </div>
-                <div className="card-content-body">
-                  <div className="card-large-title">
-                    <AnimatedCounter value={verifiedTxCount} suffix=" Records" />
-                  </div>
-                  <div className="card-description-text">
-                    Audited ledger payment transactions and cryptographic proofs
-                  </div>
-                </div>
-                <div className="card-bottom-row">
-                  <div className="card-action-link">
-                    <span>Inspect Records</span>
-                    <ArrowRight size={14} className="action-arrow" />
-                  </div>
-                </div>
-              </div>
-
-              {/* CARD 6: QR Verification */}
+              {/* CARD 4: QR Verification */}
               <div
                 className="super-admin-operation-card card-border-gold"
                 onClick={() => setShowQrModal(true)}
