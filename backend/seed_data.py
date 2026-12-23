@@ -6,6 +6,20 @@ import blockchain_service as bcs
 def seed():
     # Fast path: If the database is already seeded with administrative users and departments, skip full re-seeding for fast startup
     if db.users.count_documents({"email": "admin@govtfund.gov.in"}) > 0 and db.departments.count_documents({}) >= 5:
+        if db.users.count_documents({"email": "auditor@govtfund.gov.in"}) == 0:
+            db.users.insert_one({
+                "name": "National Forensic Auditor",
+                "email": "auditor@govtfund.gov.in",
+                "password": hash_password("Auditor@123"),
+                "role": "AUDITOR",
+                "department": "Comptroller & Auditor General Cell",
+                "state_code": "IN",
+                "state_name": "National",
+                "district_name": "Headquarters",
+                "is_active": True,
+                "created_at": datetime.now(timezone.utc)
+            })
+            print("Seeded default AUDITOR user: auditor@govtfund.gov.in")
         print("Database FUNDSYSTEM already initialized with administrative records. Fast startup.")
         return
 
