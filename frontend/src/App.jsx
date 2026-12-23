@@ -53,6 +53,7 @@ const lazyWithRetry = (componentImport) =>
 const AdminPortalPage = lazyWithRetry(() => import('./pages/portals/AdminPortalPage'));
 const FieldPortalPage = lazyWithRetry(() => import('./pages/portals/FieldPortalPage'));
 const ContractorPortalPage = lazyWithRetry(() => import('./pages/portals/ContractorPortalPage'));
+const AuditorPortalPage = lazyWithRetry(() => import('./pages/portals/AuditorPortalPage'));
 const PublicPortalPage = lazyWithRetry(() => import('./pages/portals/PublicPortalPage'));
 
 // Public Pages (Lazy Loaded)
@@ -83,6 +84,9 @@ const ContractorKYC = lazyWithRetry(() => import('./pages/contractor/ContractorK
 const MyProjects = lazyWithRetry(() => import('./pages/contractor/MyProjects'));
 const MilestonePayments = lazyWithRetry(() => import('./pages/contractor/MilestonePayments'));
 
+// Auditor Pages (Lazy Loaded)
+const AuditorDashboard = lazyWithRetry(() => import('./pages/auditor/AuditorDashboard'));
+
 // Common Pages (Lazy Loaded)
 const ProfilePage = lazyWithRetry(() => import('./pages/common/ProfilePage'));
 const NotificationsPage = lazyWithRetry(() => import('./pages/common/NotificationsPage'));
@@ -97,6 +101,9 @@ const getRoleHome = (role, activePortal) => {
   }
   if (activePortal === PORTAL_TYPES.CONTRACTOR) {
     return '/contractor/dashboard';
+  }
+  if (activePortal === PORTAL_TYPES.AUDITOR) {
+    return '/auditor/dashboard';
   }
   return '/';
 };
@@ -261,6 +268,22 @@ function App() {
 
                   {/* Catch-all: Redirect to Contractor Portal Entry */}
                   <Route path="*" element={<Navigate to="/" replace />} />
+                </>
+              )}
+
+              {/* ========================================================= */}
+              {/* PORTAL 5 — AUDITOR (VITE_PORTAL=AUDITOR)                  */}
+              {/* Oversight, inspection & on-chain submitAuditReport        */}
+              {/* ========================================================= */}
+              {activePortal === PORTAL_TYPES.AUDITOR && (
+                <>
+                  <Route path="/" element={<AuditorPortalPage />} />
+                  <Route path="/auditor" element={<AuditorPortalPage />} />
+                  <Route path="/auditor-portal" element={<AuditorPortalPage />} />
+                  <Route path="/auditor/dashboard" element={<ProtectedRoute allowedRoles={['AUDITOR', 'SUPER_ADMIN']} activePortal={activePortal}><AuditorDashboard /></ProtectedRoute>} />
+                  <Route path="/profile" element={<ProtectedRoute allowedRoles={['AUDITOR', 'SUPER_ADMIN']} activePortal={activePortal}><ProfilePage /></ProtectedRoute>} />
+                  <Route path="/notifications" element={<ProtectedRoute allowedRoles={['AUDITOR', 'SUPER_ADMIN']} activePortal={activePortal}><NotificationsPage /></ProtectedRoute>} />
+                  <Route path="*" element={<Navigate to="/auditor" replace />} />
                 </>
               )}
 

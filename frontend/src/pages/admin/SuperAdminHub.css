@@ -19,7 +19,7 @@
   max-width: 100%;
   overflow-x: hidden;
   background-color: #F5F7F9;
-  background-image: 
+  background-image:
     radial-gradient(circle at 50% 0%, rgba(0, 107, 79, 0.05) 0%, transparent 50%),
     radial-gradient(circle at 10% 40%, rgba(37, 99, 235, 0.025) 0%, transparent 45%),
     radial-gradient(circle at 90% 70%, rgba(217, 154, 0, 0.02) 0%, transparent 45%);
@@ -123,10 +123,12 @@ body.dark-theme .financial-year-selector {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(0, 107, 79, 0.6);
   }
+
   70% {
     transform: scale(1);
     box-shadow: 0 0 0 6px rgba(0, 107, 79, 0);
   }
+
   100% {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(0, 107, 79, 0);
@@ -813,10 +815,12 @@ body.dark-theme .financial-year-selector {
   .super-admin-operations-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .super-admin-financial-overview-panel {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
   }
+
   .fin-overview-column:nth-child(2) {
     border-right: none;
   }
@@ -830,14 +834,17 @@ body.dark-theme .financial-year-selector {
     padding-left: 20px;
     border-left: 2px solid #006B4F;
   }
+
   .fund-flow-node {
     width: 100%;
     align-items: flex-start;
     text-align: left;
   }
+
   .fund-flow-circle {
     margin-bottom: 6px;
   }
+
   .fund-flow-connector {
     display: none;
   }
@@ -847,23 +854,28 @@ body.dark-theme .financial-year-selector {
   .super-admin-operations-grid {
     grid-template-columns: 1fr;
   }
+
   .super-admin-financial-overview-panel {
     grid-template-columns: 1fr;
     padding: 24px 20px;
   }
+
   .fin-overview-column {
     border-right: none;
     border-bottom: 1px solid #E2E8F0;
     padding-bottom: 16px;
     padding-right: 0;
   }
+
   .fin-overview-column:last-child {
     border-bottom: none;
     padding-bottom: 0;
   }
+
   .super-admin-section-container {
     padding: 24px 20px;
   }
+
   .super-admin-root-layout {
     padding: 20px 12px 48px;
   }
@@ -883,6 +895,7 @@ body.dark-theme .financial-year-selector {
 .card-border-purple {
   border-top: 3px solid #7C3AED;
 }
+
 .icon-box-purple {
   background-color: #F5F3FF;
   color: #7C3AED;
@@ -891,6 +904,7 @@ body.dark-theme .financial-year-selector {
 .card-border-red {
   border-top: 3px solid #DC2626;
 }
+
 .icon-box-red {
   background-color: #FEF2F2;
   color: #DC2626;
@@ -899,6 +913,7 @@ body.dark-theme .financial-year-selector {
 .card-border-orange {
   border-top: 3px solid #EA580C;
 }
+
 .icon-box-orange {
   background-color: #FFF7ED;
   color: #EA580C;
@@ -909,16 +924,19 @@ body.dark-theme .financial-year-selector {
   grid-template-columns: repeat(4, 1fr);
   row-gap: 24px;
 }
+
 .super-admin-financial-overview-panel.grid-6 {
   grid-template-columns: repeat(3, 1fr);
   row-gap: 24px;
 }
+
 .super-admin-financial-overview-panel.grid-7 {
   grid-template-columns: repeat(4, 1fr);
   row-gap: 24px;
 }
 
 @media (max-width: 1023px) {
+
   .super-admin-financial-overview-panel.grid-8,
   .super-admin-financial-overview-panel.grid-6,
   .super-admin-financial-overview-panel.grid-7 {
@@ -928,6 +946,7 @@ body.dark-theme .financial-year-selector {
 }
 
 @media (max-width: 640px) {
+
   .super-admin-financial-overview-panel.grid-8,
   .super-admin-financial-overview-panel.grid-6,
   .super-admin-financial-overview-panel.grid-7 {
@@ -1026,7 +1045,7 @@ body.dark-theme .financial-year-selector {
 body.dark-theme .super-admin-root-layout {
   background-color: #0B1120;
   color: #F8FAFC;
-  background-image: 
+  background-image:
     radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
     radial-gradient(circle at 10% 40%, rgba(139, 92, 246, 0.04) 0%, transparent 45%),
     radial-gradient(circle at 90% 70%, rgba(245, 158, 11, 0.03) 0%, transparent 45%);
@@ -1428,4 +1447,3 @@ body.dark-theme .card-gold-badge {
 [data-theme="dark"] .super-admin-submodule-wrapper .card-title {
   color: #F8FAFC !important;
 }
-

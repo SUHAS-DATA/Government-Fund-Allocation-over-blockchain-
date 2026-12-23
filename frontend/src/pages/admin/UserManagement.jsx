@@ -55,6 +55,7 @@ const UserManagement = () => {
           <option value="STATE">STATE OFFICER</option>
           <option value="DISTRICT">DISTRICT OFFICER</option>
           <option value="CONTRACTOR">CONTRACTOR</option>
+          <option value="AUDITOR">AUDITOR</option>
         </select>
       )
     },

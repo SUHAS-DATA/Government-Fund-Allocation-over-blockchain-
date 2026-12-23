@@ -8,6 +8,7 @@ export const PORTAL_TYPES = {
   ADMIN: 'ADMIN',
   FIELD: 'FIELD',
   CONTRACTOR: 'CONTRACTOR',
+  AUDITOR: 'AUDITOR',
   PUBLIC: 'PUBLIC'
 };
 
@@ -38,6 +39,9 @@ export const getActivePortal = () => {
     }
     if (path.startsWith('/public') || path.startsWith('/how-it-works') || path.startsWith('/verify')) {
       return PORTAL_TYPES.PUBLIC;
+    }
+    if (path.startsWith('/auditor')) {
+      return PORTAL_TYPES.AUDITOR;
     }
     if (path.startsWith('/admin') || path.startsWith('/finance')) {
       return PORTAL_TYPES.ADMIN;
@@ -88,6 +92,15 @@ export const PORTAL_DETAILS = {
     allowedRoles: ['CONTRACTOR'],
     homePath: () => '/contractor/dashboard',
     loginPath: '/'
+  },
+  AUDITOR: {
+    id: 'AUDITOR',
+    title: 'Auditor Oversight Portal',
+    badge: 'Compliance & Forensic Audit Cell',
+    description: 'Read-only fund inspection and on-chain forensic audit report submission.',
+    allowedRoles: ['AUDITOR', 'SUPER_ADMIN'],
+    homePath: () => '/auditor/dashboard',
+    loginPath: '/auditor'
   },
   PUBLIC: {
     id: 'PUBLIC',
