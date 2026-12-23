@@ -10,7 +10,6 @@ const BlockchainExplorer = () => {
   const [transactions, setTransactions] = useState([]);
   const [status, setStatus] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [filterOp, setFilterOp] = useState('');
 
   const loadExplorerData = () => {
     setLoading(true);
@@ -30,10 +29,6 @@ const BlockchainExplorer = () => {
   useEffect(() => {
     loadExplorerData();
   }, []);
-
-  const filteredTransactions = filterOp
-    ? transactions.filter((t) => t.operation_type === filterOp || t.transfer_tier === filterOp)
-    : transactions;
 
   const columns = [
     {
@@ -144,21 +139,8 @@ const BlockchainExplorer = () => {
         </div>
       </div>
 
-      {/* Operation Filters */}
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '16px', flexWrap: 'wrap' }}>
-        {['', 'BUDGET_ALLOCATION', 'STATE_TRANSFER', 'DISTRICT_ALLOCATION', 'PROJECT_ESCROW', 'MILESTONE_PAYMENT'].map((op) => (
-          <button
-            key={op}
-            className={`btn btn-sm ${filterOp === op ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setFilterOp(op)}
-          >
-            {op ? op.replace(/_/g, ' ') : 'All Records'}
-          </button>
-        ))}
-      </div>
-
       <div className="card">
-        {filteredTransactions.length === 0 ? (
+        {transactions.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '48px 24px', color: 'var(--text-muted)' }}>
             <Layers size={40} style={{ margin: '0 auto 12px', opacity: 0.4 }} />
             <h3 style={{ fontSize: '16px', color: 'var(--text-main)', marginBottom: '6px' }}>No Payment Records Found Yet</h3>
@@ -169,7 +151,7 @@ const BlockchainExplorer = () => {
         ) : (
           <DataTable
             columns={columns}
-            data={filteredTransactions}
+            data={transactions}
             searchKey="entity_id"
             searchPlaceholder="Filter by reference ID, project, or recipient..."
           />
