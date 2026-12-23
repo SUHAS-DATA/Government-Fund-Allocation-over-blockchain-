@@ -252,7 +252,7 @@ def serialize_doc(doc):
             if isinstance(value, ObjectId):
                 result[key] = str(value)
             elif isinstance(value, datetime):
-                result[key] = value.isoformat()
+                result[key] = value.isoformat() + "Z" if value.tzinfo is None else value.isoformat()
             elif isinstance(value, dict):
                 result[key] = serialize_doc(value)
             elif isinstance(value, list):

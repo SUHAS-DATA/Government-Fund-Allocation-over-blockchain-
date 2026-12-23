@@ -49,8 +49,8 @@ def serialize_bank_account(acc: Dict[str, Any], include_full_account: bool = Fal
         "masked_account_number": masked,
         "ifsc": mask_ifsc(acc.get("ifsc") or acc.get("ifsc_code")),
         "account_status": acc.get("account_status", "ACTIVE"),
-        "created_at": acc.get("created_at").isoformat() if isinstance(acc.get("created_at"), datetime) else acc.get("created_at"),
-        "updated_at": acc.get("updated_at").isoformat() if isinstance(acc.get("updated_at"), datetime) else acc.get("updated_at"),
+        "created_at": (acc.get("created_at").isoformat() + "Z" if acc.get("created_at").tzinfo is None else acc.get("created_at").isoformat()) if isinstance(acc.get("created_at"), datetime) else acc.get("created_at"),
+        "updated_at": (acc.get("updated_at").isoformat() + "Z" if acc.get("updated_at").tzinfo is None else acc.get("updated_at").isoformat()) if isinstance(acc.get("updated_at"), datetime) else acc.get("updated_at"),
     }
     
     if "state_code" in acc:
