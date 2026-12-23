@@ -830,49 +830,6 @@ const FinanceDashboard = () => {
               </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* SECTION 4: RECENT ACTIVITY                                */}
-            {/* ========================================================= */}
-            <div className="section-eyebrow-heading">
-              <span className="section-bullet" />
-              <span>RECENT PAYMENT ACTIVITY</span>
-            </div>
-
-            <div className="super-admin-section-container">
-              <div className="section-container-header">
-                <div className="section-container-title">
-                  <Clock size={16} color="#006B4F" />
-                  <span>Recent Payment Activity</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#627D98', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  Verified System Records
-                </span>
-              </div>
-
-              {recentActivities.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '24px 12px', color: 'var(--text-muted)', fontSize: '13px' }}>
-                  No payment transfers recorded for Financial Year {selectedFY}.
-                </div>
-              ) : (
-                <div className="activity-timeline-list">
-                  {recentActivities.map((act, index) => (
-                    <div key={index} className="activity-timeline-item">
-                      <span className="activity-timeline-dot">●</span>
-                      <span className="activity-time-pill">{act.time}</span>
-                      <div className="activity-content-box">
-                        <div className="activity-title-text">
-                          {act.title}
-                        </div>
-                        <div className="activity-detail-text">
-                          {act.detail}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
           </>
         )}
 

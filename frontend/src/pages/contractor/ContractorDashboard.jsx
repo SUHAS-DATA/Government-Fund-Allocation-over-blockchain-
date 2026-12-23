@@ -1049,43 +1049,6 @@ const ContractorDashboard = () => {
 
             </div>
 
-            {/* ========================================================= */}
-            {/* SECTION 4: RECENT ACTIVITY TIMELINE                       */}
-            {/* ========================================================= */}
-            <div className="section-eyebrow-heading">
-              <span className="section-bullet" />
-              <span>RECENT MILESTONE EVENTS</span>
-            </div>
-
-            <div className="super-admin-section-container">
-              <div className="section-container-header">
-                <div className="section-container-title">
-                  <Clock size={16} color="#006B4F" />
-                  <span>Project Execution & Payment Log</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#627D98', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  On-Chain Settlement Records
-                </span>
-              </div>
-
-              <div className="activity-timeline-list">
-                {recentActivities.map((act, index) => (
-                  <div key={index} className="activity-timeline-item">
-                    <span className="activity-timeline-dot">●</span>
-                    <span className="activity-time-pill">{act.time}</span>
-                    <div className="activity-content-box">
-                      <div className="activity-title-text">
-                        {act.title}
-                      </div>
-                      <div className="activity-detail-text">
-                        {act.detail}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
           </>
         )}
 

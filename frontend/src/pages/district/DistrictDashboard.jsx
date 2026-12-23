@@ -943,60 +943,6 @@ const DistrictDashboard = () => {
 
             </div>
 
-            {/* ========================================================= */}
-            {/* SECTION 4: RECENT ACTIVITY TIMELINE                       */}
-            {/* ========================================================= */}
-            <div className="section-eyebrow-heading">
-              <span className="section-bullet" />
-              <span>RECENT DISTRICT ACTIVITY</span>
-            </div>
-
-            <div className="super-admin-section-container">
-              <div className="section-container-header">
-                <div className="section-container-title">
-                  <Clock size={16} color="#006B4F" />
-                  <span>Audited Project & Milestone Events ({currentDistrictName})</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#627D98', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  On-Chain District Events
-                </span>
-              </div>
-
-              <div className="activity-timeline-list">
-                {recentProjects.length > 0 ? (
-                  recentProjects.slice(0, 4).map((p, idx) => (
-                    <div key={p.project_id || idx} className="activity-timeline-item">
-                      <span className="activity-timeline-dot">●</span>
-                      <span className="activity-time-pill">
-                        {p.created_at ? new Date(p.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Verified'}
-                      </span>
-                      <div className="activity-content-box">
-                        <div className="activity-title-text">
-                          Project Sanction: {p.name}
-                        </div>
-                        <div className="activity-detail-text">
-                          Budget: {formatCurrency(p.total_budget)} • Status: {p.status || 'Active'} • Scheme: {p.scheme_name || 'Public Works'}
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="activity-timeline-item">
-                    <span className="activity-timeline-dot">●</span>
-                    <span className="activity-time-pill">Active</span>
-                    <div className="activity-content-box">
-                      <div className="activity-title-text">
-                        District Development Authority Initialized
-                      </div>
-                      <div className="activity-detail-text">
-                        Ready for project planning and contractor onboarding for {currentDistrictName} district.
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
           </>
         )}
 

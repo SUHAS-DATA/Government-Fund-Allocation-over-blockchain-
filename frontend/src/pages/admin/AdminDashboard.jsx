@@ -815,49 +815,6 @@ const AdminDashboard = () => {
               </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* SECTION 4: RECENT GOVERNMENT ACTIVITY                     */}
-            {/* ========================================================= */}
-            <div className="section-eyebrow-heading">
-              <span className="section-bullet" />
-              <span>RECENT ACTIVITY</span>
-            </div>
-
-            <div className="super-admin-section-container">
-              <div className="section-container-header">
-                <div className="section-container-title">
-                  <Clock size={16} color="#006B4F" />
-                  <span>Recent Government Activity</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#627D98', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  System Event Log
-                </span>
-              </div>
-
-              <div className="activity-timeline-list">
-                {recentActivities.length > 0 ? (
-                  recentActivities.map((act, index) => (
-                    <div key={index} className="activity-timeline-item">
-                      <span className="activity-timeline-dot">●</span>
-                      <span className="activity-time-pill">{act.time}</span>
-                      <div className="activity-content-box">
-                        <div className="activity-title-text">
-                          {act.title}
-                        </div>
-                        <div className="activity-detail-text">
-                          {act.detail}
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div style={{ textAlign: 'center', padding: '24px', color: '#627D98', fontSize: '13px' }}>
-                    No recent central allocation activities recorded for FY {activeFY}.
-                  </div>
-                )}
-              </div>
-            </div>
-
           </>
         )}
 

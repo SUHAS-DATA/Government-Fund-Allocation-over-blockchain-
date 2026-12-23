@@ -912,60 +912,6 @@ const StateDashboard = () => {
               </div>
             </div>
 
-            {/* ========================================================= */}
-            {/* SECTION 4: RECENT ACTIVITY TIMELINE                       */}
-            {/* ========================================================= */}
-            <div className="section-eyebrow-heading">
-              <span className="section-bullet" />
-              <span>RECENT STATE ACTIVITY</span>
-            </div>
-
-            <div className="super-admin-section-container">
-              <div className="section-container-header">
-                <div className="section-container-title">
-                  <Clock size={16} color="#006B4F" />
-                  <span>Recent Payment Activity ({stateName})</span>
-                </div>
-                <span style={{ fontSize: '11px', color: '#627D98', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  Verified State Records
-                </span>
-              </div>
-
-              <div className="activity-timeline-list">
-                {recentTransfers.length > 0 ? (
-                  recentTransfers.slice(0, 4).map((t, idx) => (
-                    <div key={t.transfer_id || idx} className="activity-timeline-item">
-                      <span className="activity-timeline-dot">●</span>
-                      <span className="activity-time-pill">
-                        {t.created_at ? new Date(t.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Verified'}
-                      </span>
-                      <div className="activity-content-box">
-                        <div className="activity-title-text">
-                          Central Inflow: {t.scheme_name}
-                        </div>
-                        <div className="activity-detail-text">
-                          Amount: {formatCurrency(t.amount)} • Payment Reference: {t.transfer_id} • Status: Credited to State Account
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="activity-timeline-item">
-                    <span className="activity-timeline-dot">●</span>
-                    <span className="activity-time-pill">Active</span>
-                    <div className="activity-content-box">
-                      <div className="activity-title-text">
-                        State Department Online
-                      </div>
-                      <div className="activity-detail-text">
-                        Ready to receive central funds and send funds to district offices for {stateName}.
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
           </>
         )}
 
