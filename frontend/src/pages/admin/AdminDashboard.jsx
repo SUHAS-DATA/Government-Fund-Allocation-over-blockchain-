@@ -127,7 +127,7 @@ const AdminDashboard = () => {
       ] = await Promise.allSettled([
         API.get(`/admin/dashboard${fyParam}`),
         API.get(`/admin/allocations${fyParam}`),
-        API.get('/admin/departments'),
+        API.get(`/admin/departments${fyParam}`),
         API.get('/admin/blockchain-explorer?summary_only=true'),
         API.get(`/admin/schemes${fyParam}`)
       ]);

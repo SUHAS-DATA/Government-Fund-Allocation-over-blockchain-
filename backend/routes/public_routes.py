@@ -109,16 +109,18 @@ async def get_public_financial_years():
         }
 
 @router.get("/hierarchy")
-async def get_hierarchy():
-    cache_key = "public_hierarchy"
+async def get_hierarchy(fy: Optional[str] = Query(None)):
+    target_fy = fy or get_active_financial_year()
+    cache_key = f"public_hierarchy_{target_fy}"
     cached = public_cache.get(cache_key)
     if cached:
         return cached
 
+    dept_query = {"financial_year": target_fy} if target_fy and target_fy != "ALL" else {}
     with ThreadPoolExecutor(max_workers=4) as executor:
         f_states = executor.submit(lambda: list(db.states.find().sort("name", 1)))
         f_districts = executor.submit(lambda: list(db.districts.find().sort("name", 1)))
-        f_departments = executor.submit(lambda: list(db.departments.find().sort("name", 1)))
+        f_departments = executor.submit(lambda: list(db.departments.find(dept_query).sort("name", 1)))
         f_schemes = executor.submit(lambda: list(db.schemes.find().sort("name", 1)))
 
         states = f_states.result()

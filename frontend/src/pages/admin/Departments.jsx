@@ -3,8 +3,10 @@ import { Building2, Plus } from 'lucide-react';
 import API from '../../services/api';
 import DataTable from '../../components/DataTable';
 import Modal from '../../components/Modal';
+import { useFinancialYear } from '../../context/FinancialYearContext';
 
 const Departments = () => {
+  const { selectedFY } = useFinancialYear();
   const [departments, setDepartments] = useState([]);
   const [showModal, setShowModal] = useState(false);
   const [formData, setFormData] = useState({
@@ -15,19 +17,23 @@ const Departments = () => {
   });
 
   const loadDepartments = () => {
-    API.get('/admin/departments').then((res) => {
+    const query = selectedFY && selectedFY !== 'ALL' ? `?fy=${selectedFY}` : '';
+    API.get(`/admin/departments${query}`).then((res) => {
       if (res.success) setDepartments(res.departments || []);
     });
   };
 
   useEffect(() => {
     loadDepartments();
-  }, []);
+  }, [selectedFY]);
 
   const handleCreate = async (e) => {
     e.preventDefault();
     try {
-      await API.post('/admin/departments', formData);
+      await API.post('/admin/departments', {
+        ...formData,
+        financial_year: selectedFY
+      });
       setShowModal(false);
       loadDepartments();
     } catch (e) {

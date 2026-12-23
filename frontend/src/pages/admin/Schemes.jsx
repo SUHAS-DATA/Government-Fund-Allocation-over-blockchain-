@@ -25,7 +25,7 @@ const Schemes = ({ initialSchemes, initialDepartments } = {}) => {
 
   const loadData = () => {
     API.get(`/admin/schemes?fy=${selectedFY}`).then((res) => { if (res.success) setSchemes(res.schemes || []); });
-    API.get('/admin/departments').then((res) => { if (res.success) setDepartments(res.departments || []); });
+    API.get(`/admin/departments?fy=${selectedFY}`).then((res) => { if (res.success) setDepartments(res.departments || []); });
   };
 
   useEffect(() => {

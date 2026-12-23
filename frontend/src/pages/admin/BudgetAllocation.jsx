@@ -39,7 +39,7 @@ const BudgetAllocation = ({ initialAllocations, initialDepartments, initialSchem
       const [allocRes, fyRes, deptRes, scRes] = await Promise.allSettled([
         API.get(`/admin/allocations${query}`),
         API.get('/admin/financial-years'),
-        API.get('/admin/departments'),
+        API.get(`/admin/departments${query}`),
         API.get(`/admin/schemes${query}`)
       ]);
 

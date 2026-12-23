@@ -270,9 +270,13 @@ async def activate_financial_year(
 # --- Departments ---
 @router.get("/departments")
 async def get_departments(
+    fy: Optional[str] = Query(None),
     current_user: dict = Depends(require_roles(["SUPER_ADMIN", "FINANCE", "STATE", "DISTRICT", "CONTRACTOR"]))
 ):
-    depts = list(db.departments.find().sort("name", 1))
+    dept_query = {}
+    if fy and fy != "ALL":
+        dept_query["financial_year"] = fy
+    depts = list(db.departments.find(dept_query).sort("name", 1))
     return {"success": True, "departments": serialize_doc(depts)}
 
 @router.post("/departments", status_code=status.HTTP_201_CREATED)
@@ -287,6 +291,7 @@ async def create_department(
 
     code = data.get("code", "").strip().upper()
     name = data.get("name", "").strip()
+    fy = str(data.get("financial_year") or "").strip() or get_active_financial_year()
     if not code or not name:
         return JSONResponse(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -296,6 +301,7 @@ async def create_department(
     doc = {
         "code": code,
         "name": name,
+        "financial_year": fy,
         "budget_share": float(data.get("budget_share", 20.0)),
         "head": data.get("head", ""),
         "created_at": datetime.now(timezone.utc)
