@@ -953,22 +953,6 @@ const MyProjects = () => {
             </div>
           </div>
 
-          {/* Off-Chain Photo & File Evidence with SHA-256 */}
-          <div>
-            <h4 style={{ fontSize: '14px', fontWeight: '700', color: 'var(--color-primary)', marginBottom: '12px' }}>
-              Uploaded Site Inspection Proofs & Cryptographic SHA-256 Digests
-            </h4>
-            {projectDetails?.documents?.length > 0 ? (
-              projectDetails.documents.map((doc, idx) => (
-                <DocumentHashViewer key={idx} document={doc} showVerifyButton={true} />
-              ))
-            ) : (
-              <div style={{ textAlign: 'center', padding: '20px', color: 'var(--text-muted)' }}>
-                No site inspection files uploaded yet for this project.
-              </div>
-            )}
-          </div>
-
         </div>
       )}
 
