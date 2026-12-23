@@ -13,6 +13,8 @@ import {
   AlertTriangle,
   CheckCircle2,
   ShieldCheck,
+  Copy,
+  Check,
 } from 'lucide-react';
 import API from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -47,6 +49,15 @@ const AuditorDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [copiedHash, setCopiedHash] = useState('');
+
+  const handleCopyHash = (hash) => {
+    if (!hash) return;
+    navigator.clipboard.writeText(hash).then(() => {
+      setCopiedHash(hash);
+      setTimeout(() => setCopiedHash((prev) => (prev === hash ? '' : prev)), 2000);
+    }).catch(() => {});
+  };
 
   const [metrics, setMetrics] = useState({});
   const [projects, setProjects] = useState([]);
@@ -451,9 +462,31 @@ const AuditorDashboard = () => {
                       <td><span className={`badge ${verdictBadgeClass(r.verdict)}`}>{r.verdict}</span></td>
                       <td style={{ maxWidth: '240px' }}>{r.findings || '—'}</td>
                       <td>
-                        <code style={{ fontSize: '11px' }}>
-                          {r.tx_hash ? `${r.tx_hash.slice(0, 12)}...` : '—'}
-                        </code>
+                        {r.tx_hash ? (
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <code style={{ fontSize: '11px' }} title={r.tx_hash}>
+                              {`${r.tx_hash.slice(0, 12)}...`}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyHash(r.tx_hash)}
+                              title="Copy full Tx Hash"
+                              style={{
+                                background: 'transparent',
+                                border: 'none',
+                                padding: '2px',
+                                cursor: 'pointer',
+                                color: copiedHash === r.tx_hash ? '#16A34A' : 'var(--text-secondary)',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                              }}
+                            >
+                              {copiedHash === r.tx_hash ? <Check size={13} /> : <Copy size={13} />}
+                            </button>
+                          </div>
+                        ) : (
+                          '—'
+                        )}
                       </td>
                     </tr>
                   ))
@@ -488,7 +521,33 @@ const AuditorDashboard = () => {
                 ) : (
                   transactions.map((tx, i) => (
                     <tr key={tx.tx_hash || tx._id || i}>
-                      <td><code style={{ fontSize: '11px' }}>{tx.tx_hash ? `${tx.tx_hash.slice(0, 14)}...` : '—'}</code></td>
+                      <td>
+                        {tx.tx_hash ? (
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                            <code style={{ fontSize: '11px' }} title={tx.tx_hash}>
+                              {`${tx.tx_hash.slice(0, 14)}...`}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyHash(tx.tx_hash)}
+                              title="Copy full Tx Hash"
+                              style={{
+                                background: 'transparent',
+                                border: 'none',
+                                padding: '2px',
+                                cursor: 'pointer',
+                                color: copiedHash === tx.tx_hash ? '#16A34A' : 'var(--text-secondary)',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                              }}
+                            >
+                              {copiedHash === tx.tx_hash ? <Check size={13} /> : <Copy size={13} />}
+                            </button>
+                          </div>
+                        ) : (
+                          '—'
+                        )}
+                      </td>
                       <td>{tx.action || tx.type || '—'}</td>
                       <td><code>{tx.entity_id || '—'}</code></td>
                       <td>{tx.actor_role || tx.role || '—'}</td>
