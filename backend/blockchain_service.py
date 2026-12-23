@@ -760,6 +760,13 @@ def get_private_key_for_role(role: str = "FINANCE") -> str:
         key = os.getenv("DISTRICT_PRIVATE_KEY")
     elif r == "CONTRACTOR":
         key = os.getenv("CONTRACTOR_PRIVATE_KEY")
+    elif r == "AUDITOR":
+        key = (
+            os.getenv("AUDITOR_PRIVATE_KEY")
+            or os.getenv("ADMIN_PRIVATE_KEY")
+            or os.getenv("SUPER_ADMIN_PRIVATE_KEY")
+            or os.getenv("SEPOLIA_DEPLOYER_PRIVATE_KEY")
+        )
     else:
         key = os.getenv("FINANCE_PRIVATE_KEY")
         
@@ -1446,6 +1453,37 @@ def verify_document_hash_onchain(doc_id, computed_hash):
     except Exception as e:
         print(f"Document verification call error: {e}")
         return {"is_match": False, "stored_hash": "", "timestamp": 0}
+
+def submit_audit_report_onchain(
+    audit_id: str,
+    project_id: str,
+    auditor_name: str,
+    compliance_score: int,
+    verdict: str,
+    role: str = "AUDITOR"
+):
+    """
+    Submits a forensic audit report to GovernmentFundTracking.sol via submitAuditReport().
+    Contract permits AUDITOR_ROLE or SUPER_ADMIN_ROLE.
+    Falls back to cryptographic ledger receipt if chain is unavailable.
+    """
+    contract = get_contract()
+    if contract and w3 and w3.is_connected():
+        try:
+            score_int = max(0, min(100, int(compliance_score)))
+            return execute_contract_transaction(
+                contract.functions.submitAuditReport(
+                    str(audit_id),
+                    str(project_id),
+                    str(auditor_name),
+                    score_int,
+                    str(verdict)
+                ),
+                role=role
+            )
+        except Exception as e:
+            bc_logger.warning(f"Live contract call submitAuditReport failed: {e}. Using ledger engine.")
+    return generate_cryptographic_ledger_receipt(role=role, op_name="submitAuditReport")
 
 # =========================================================================
 # ON-CHAIN STATE QUERY & VERIFICATION ENGINE (PHASE 5)

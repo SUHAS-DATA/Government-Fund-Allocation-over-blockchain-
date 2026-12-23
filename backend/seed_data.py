@@ -188,6 +188,19 @@ def seed():
             "is_active": True,
             "created_at": datetime.now(timezone.utc)
         },
+        # AUDITOR
+        {
+            "name": "National Forensic Auditor",
+            "email": "auditor@govtfund.gov.in",
+            "password": hash_password("Auditor@123"),
+            "role": "AUDITOR",
+            "department": "Comptroller & Auditor General Cell",
+            "state_code": "IN",
+            "state_name": "National",
+            "district_name": "Headquarters",
+            "is_active": True,
+            "created_at": datetime.now(timezone.utc)
+        },
         # CONTRACTORS
         {
             "name": "Apex Infrastructure Contractors Pvt Ltd",

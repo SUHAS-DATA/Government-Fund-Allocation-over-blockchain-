@@ -28,7 +28,7 @@ async def register(request: Request):
     role = data.get("role", "CONTRACTOR").upper()
 
     # Block public registration for privileged administrative roles
-    if role in ["SUPER_ADMIN", "ADMIN", "FINANCE", "STATE", "DISTRICT"]:
+    if role in ["SUPER_ADMIN", "ADMIN", "FINANCE", "STATE", "DISTRICT", "AUDITOR"]:
         auth_header = request.headers.get("Authorization")
         is_authorized_admin = False
         if auth_header and auth_header.lower().startswith("bearer "):
