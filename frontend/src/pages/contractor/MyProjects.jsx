@@ -50,10 +50,6 @@ const MyProjects = () => {
   const [showProgressModal, setShowProgressModal] = useState(false);
   const [showFundRequestModal, setShowFundRequestModal] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState(false);
-  const [showEvidenceModal, setShowEvidenceModal] = useState(false);
-  const [evidencePhaseIndex, setEvidencePhaseIndex] = useState(0);
-  const [evidenceFile, setEvidenceFile] = useState(null);
-  const [evidenceDescription, setEvidenceDescription] = useState('');
   const [previewEvidence, setPreviewEvidence] = useState(null);
 
   const [activePhaseIndex, setActivePhaseIndex] = useState(0);
@@ -299,44 +295,6 @@ const MyProjects = () => {
       }
     } catch (err) {
       setActionError(err.message || 'Progress upload failed');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  // --- Upload Work Evidence (Photos, Progress Images, PDFs, Completion Docs) ---
-  const handleOpenEvidenceModal = (phase) => {
-    setEvidencePhaseIndex(phase.milestone_index);
-    setEvidenceFile(null);
-    setEvidenceDescription(phase.rejection_reason ? `Rectified work evidence for Phase #${phase.milestone_index + 1}` : `Completed work evidence for Phase #${phase.milestone_index + 1}`);
-    setActionError('');
-    setShowEvidenceModal(true);
-  };
-
-  const handleSubmitEvidence = async (e) => {
-    e.preventDefault();
-    if (!selectedProject || !evidenceFile) return;
-    setSubmitting(true);
-    setActionError('');
-    setActionSuccess('');
-
-    const formData = new FormData();
-    formData.append('file', evidenceFile);
-    formData.append('description', evidenceDescription);
-
-    try {
-      const res = await API.post(`/contractor/projects/${selectedProject.project_id}/milestones/${evidencePhaseIndex}/evidence`, formData);
-      if (res.success) {
-        setActionSuccess(`Work evidence submitted successfully! Evidence Status: Pending Verification.`);
-        setShowEvidenceModal(false);
-        setEvidenceFile(null);
-        setEvidenceDescription('');
-        openProjectDetails(selectedProject);
-        loadProjects();
-        triggerManualSync();
-      }
-    } catch (err) {
-      setActionError(err.message || 'Failed to upload work evidence.');
     } finally {
       setSubmitting(false);
     }
@@ -927,7 +885,7 @@ const MyProjects = () => {
                                     <div style={{ background: '#FEF2F2', border: '1px solid #FECACA', borderRadius: '4px', padding: '8px 10px', fontSize: '12px', color: '#B91C1C', marginTop: '4px' }}>
                                       <strong>Rejection Reason:</strong> {ev.rejection_reason || ev.rejectionReason}
                                       <div style={{ marginTop: '4px', fontSize: '11px', color: '#7F1D1D' }}>
-                                        District Officer requires rectification. Click "[Upload Work Evidence]" below to upload corrected deliverables.
+                                        District Officer requires rectification. Please rectify site work and resubmit proof.
                                       </div>
                                     </div>
                                   )}
@@ -972,19 +930,6 @@ const MyProjects = () => {
                             >
                               <Coins size={13} />
                               <span>Request Phase Funds ({formatCurrency(phase.amount)})</span>
-                            </button>
-                          )}
-
-                          {/* Upload Work Evidence Button */}
-                          {!isLocked && !isCompleted && (
-                            <button
-                              type="button"
-                              className="btn btn-secondary btn-sm"
-                              style={{ borderColor: '#0284C7', color: '#0284C7', background: '#F0F9FF', display: 'flex', alignItems: 'center', gap: '5px' }}
-                              onClick={() => handleOpenEvidenceModal(phase)}
-                            >
-                              <Camera size={13} />
-                              <span>Upload Work Evidence</span>
                             </button>
                           )}
 
@@ -1277,72 +1222,7 @@ const MyProjects = () => {
         </div>
       </Modal>
 
-      {/* MODAL 4: Upload Work Evidence */}
-      <Modal title={`Upload Work Evidence — Phase #${evidencePhaseIndex + 1}`} isOpen={showEvidenceModal} onClose={() => setShowEvidenceModal(false)}>
-        <form onSubmit={handleSubmitEvidence}>
-          {actionError && (
-            <div style={{
-              background: '#FEF2F2',
-              border: '1.5px solid #FCA5A5',
-              borderRadius: 'var(--radius-sm)',
-              padding: '10px 14px',
-              color: '#B91C1C',
-              marginBottom: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontWeight: '600',
-              fontSize: '13px'
-            }}>
-              <AlertCircle size={16} color="#DC2626" />
-              <span>{actionError}</span>
-            </div>
-          )}
-          <div style={{ background: '#EFF6FF', border: '1px solid #BFDBFE', padding: '12px 14px', borderRadius: 'var(--radius-sm)', marginBottom: '14px', fontSize: '12px', color: '#1E40AF' }}>
-            Upload site photographs, progress images, PDF completion certificates, or quality test documents for District Department verification.
-          </div>
-
-          <div className="form-group">
-            <label className="form-label">Evidence Deliverable File (Images: JPG, PNG, WEBP • Docs: PDF, DOC, DOCX)</label>
-            <input
-              type="file"
-              className="form-control"
-              accept="image/*,.pdf,.doc,.docx"
-              onChange={(e) => setEvidenceFile(e.target.files[0])}
-              required
-            />
-            {evidenceFile && (
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px' }}>
-                Selected: <strong>{evidenceFile.name}</strong> ({(evidenceFile.size / 1024).toFixed(1)} KB)
-              </div>
-            )}
-          </div>
-
-          <div className="form-group">
-            <label className="form-label">Evidence Description / Work Remarks</label>
-            <textarea
-              className="form-control"
-              rows="3"
-              placeholder="e.g. Geotagged site photograph showing foundation reinforced concrete curing..."
-              value={evidenceDescription}
-              onChange={(e) => setEvidenceDescription(e.target.value)}
-              required
-            ></textarea>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-            <button type="button" className="btn btn-secondary" onClick={() => setShowEvidenceModal(false)}>
-              Cancel
-            </button>
-            <button type="submit" className="btn btn-primary" disabled={submitting || !evidenceFile} style={{ background: '#0284C7', borderColor: '#0284C7' }}>
-              <Upload size={14} />
-              <span>{submitting ? 'Uploading & Anchoring...' : 'Submit Evidence'}</span>
-            </button>
-          </div>
-        </form>
-      </Modal>
-
-      {/* MODAL 5: Evidence Full Image Preview */}
+      {/* MODAL 4: Evidence Full Image Preview */}
       <Modal title={`Work Proof Preview: ${previewEvidence?.file_name || 'Work Image'}`} isOpen={!!previewEvidence} onClose={() => setPreviewEvidence(null)} maxWidth="700px">
         {previewEvidence && (
           <div style={{ textAlign: 'center' }}>
