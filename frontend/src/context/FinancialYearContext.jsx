@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import API from '../services/api';
 import { useRealtimeSync } from './RealtimeContext';
 
@@ -12,8 +12,9 @@ export const FinancialYearProvider = ({ children }) => {
   const [financialYears, setFinancialYears] = useState([]);
 
   const [isLoading, setIsLoading] = useState(false);
+  const lastActiveFYRef = useRef('');
 
-  const fetchFinancialYears = async () => {
+  const fetchFinancialYears = async (forceSwitchToActive = false) => {
     try {
       setIsLoading(true);
       const res = await API.get('/public/financial-years');
@@ -21,17 +22,27 @@ export const FinancialYearProvider = ({ children }) => {
         if (res.financial_years.length > 0) {
           setFinancialYears(res.financial_years);
           const activeItem = res.financial_years.find((f) => f.is_current || f.status === 'ACTIVE') || res.financial_years[0];
+          const activeYear = activeItem?.year || '';
+          const activeChanged = Boolean(activeYear && lastActiveFYRef.current && lastActiveFYRef.current !== activeYear);
+          lastActiveFYRef.current = activeYear;
+
           const saved = localStorage.getItem('selected_fy');
-          if (!saved || !res.financial_years.some((f) => f.year === saved)) {
-            if (activeItem) {
-              setSelectedFYState(activeItem.year);
-              localStorage.setItem('selected_fy', activeItem.year);
+          if (
+            forceSwitchToActive ||
+            activeChanged ||
+            !saved ||
+            !res.financial_years.some((f) => f.year === saved)
+          ) {
+            if (activeYear) {
+              setSelectedFYState(activeYear);
+              localStorage.setItem('selected_fy', activeYear);
             }
           }
         } else {
           setFinancialYears([]);
           setSelectedFYState('');
           localStorage.removeItem('selected_fy');
+          lastActiveFYRef.current = '';
         }
       }
     } catch (err) {
@@ -43,6 +54,21 @@ export const FinancialYearProvider = ({ children }) => {
 
   useEffect(() => {
     fetchFinancialYears();
+
+    const handleActiveFYUpdated = (e) => {
+      const updatedYear = e?.detail?.year;
+      if (updatedYear) {
+        lastActiveFYRef.current = updatedYear;
+        setSelectedFYState(updatedYear);
+        localStorage.setItem('selected_fy', updatedYear);
+      }
+      fetchFinancialYears(true);
+    };
+
+    window.addEventListener('active-fy-updated', handleActiveFYUpdated);
+    return () => {
+      window.removeEventListener('active-fy-updated', handleActiveFYUpdated);
+    };
   }, []);
 
   useRealtimeSync(fetchFinancialYears, { interval: 120000 });

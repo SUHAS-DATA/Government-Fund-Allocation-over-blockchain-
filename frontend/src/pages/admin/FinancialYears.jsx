@@ -28,10 +28,6 @@ const FinancialYears = () => {
         if (res.success) {
           const list = res.financial_years || [];
           setFys(list);
-          const activeItem = list.find((f) => String(f.status).toUpperCase() === 'ACTIVE');
-          if (activeItem?.year) {
-            window.dispatchEvent(new CustomEvent('active-fy-updated', { detail: { year: activeItem.year } }));
-          }
         }
       })
       .finally(() => setLoading(false));
