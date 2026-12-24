@@ -28,7 +28,7 @@ const AuditorPortalPage = () => {
         if (res.user.role === 'AUDITOR' || res.user.role === 'SUPER_ADMIN') {
           navigate('/auditor/dashboard');
         } else {
-          setError('Access denied. Only authorized Auditor or Super Admin accounts can use this portal.');
+          setError('Access denied. Only authorized Auditor or Central Department accounts can use this portal.');
         }
       }
     } catch (err) {

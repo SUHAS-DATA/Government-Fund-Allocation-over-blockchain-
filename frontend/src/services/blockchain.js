@@ -115,8 +115,8 @@ export const KNOWN_ENTITIES = {
     bg: '#EDE9FE'
   },
   '0xeCcD57EfadFCc6217a21Bf482FEBe18c9F3D6148': {
-    name: 'National Blockchain Deployer & Super Admin',
-    shortName: 'Super Admin',
+    name: 'National Blockchain Deployer & Central Department',
+    shortName: 'Central Dept',
     tier: 'Tier 1: Central Authority',
     color: '#0369A1',
     bg: '#E0F2FE'

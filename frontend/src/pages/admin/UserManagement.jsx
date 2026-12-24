@@ -50,7 +50,7 @@ const UserManagement = () => {
           value={r.role}
           onChange={(e) => handleRoleChange(r._id, e.target.value)}
         >
-          <option value="SUPER_ADMIN">SUPER ADMIN</option>
+          <option value="SUPER_ADMIN">CENTRAL DEPARTMENT</option>
           <option value="FINANCE">FINANCE</option>
           <option value="STATE">STATE OFFICER</option>
           <option value="DISTRICT">DISTRICT OFFICER</option>

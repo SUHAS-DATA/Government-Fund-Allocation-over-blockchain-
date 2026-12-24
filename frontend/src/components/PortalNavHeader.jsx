@@ -15,7 +15,7 @@ export const PORTALS_LIST = [
     id: 'ADMIN',
     path: '/admin-portal',
     label: 'Admin Portal',
-    sublabel: 'Super Admin & Finance',
+    sublabel: 'Central Dept & Finance',
     icon: Landmark,
     color: '#1E3A8A'
   },

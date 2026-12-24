@@ -18,7 +18,7 @@ import ThemeToggle from '../../components/ThemeToggle';
 const ADMIN_ROLES = [
   {
     id: 'SUPER_ADMIN',
-    title: 'Super Admin',
+    title: 'Central Department',
     roleLabel: 'Central Secretariat',
     badge: 'Central Budget Authority',
     icon: Landmark,
@@ -137,7 +137,7 @@ const AdminPortalPage = () => {
           Admin Portal
         </h1>
         <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
-          Allowed Roles: Super Admin & Finance Department Only
+          Allowed Roles: Central Department & Finance Department Only
         </p>
       </div>
 

@@ -441,7 +441,7 @@ const TransferToState = () => {
                 No Approved Budgets for FY {selectedFY}
               </h3>
               <p style={{ fontSize: '13px', maxWidth: '440px', margin: '0 auto 16px auto', color: 'var(--text-secondary)' }}>
-                No forwarded central allocations were found for Financial Year {selectedFY}. Please switch financial years or allocate funds from the Super Admin hub.
+                No forwarded central allocations were found for Financial Year {selectedFY}. Please switch financial years or allocate funds from the Central Department hub.
               </p>
               <button
                 type="button"

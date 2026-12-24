@@ -249,14 +249,14 @@ const AdminDashboard = () => {
                 id="back-to-super-admin-btn"
               >
                 <ArrowLeft size={15} />
-                <span>Back to Super Admin</span>
+                <span>Back to Central Department</span>
               </button>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <FinancialYearSelector compact />
                 <ThemeToggle />
                 <div className="super-admin-module-title-box">
-                  <span className="super-admin-module-crumb">Super Admin</span>
+                  <span className="super-admin-module-crumb">Central Department</span>
                   <span style={{ color: '#CBD5E1' }}>/</span>
                   <span className="super-admin-module-name-tag">{getModuleTitle(activeTab)}</span>
                 </div>
@@ -302,13 +302,13 @@ const AdminDashboard = () => {
 
               <div className="super-admin-user-pill">
                 <span className="super-admin-user-name">
-                  {user?.name || 'Super Administrator'}
+                  {user?.name || 'Central Department Officer'}
                 </span>
                 <button
                   type="button"
                   onClick={logout}
                   className="super-admin-logout-btn"
-                  title="Sign out of Super Admin"
+                  title="Sign out of Central Department"
                 >
                   <LogOut size={12} />
                   <span>Logout</span>
@@ -323,9 +323,6 @@ const AdminDashboard = () => {
                 <span>Republic of India • National Public Finance</span>
               </div>
 
-              <span className="super-admin-badge-eyebrow">
-                SUPER ADMIN
-              </span>
               <h1 className="super-admin-main-title">
                 Government Fund Management Control Center
               </h1>
@@ -347,7 +344,7 @@ const AdminDashboard = () => {
             {/* ========================================================= */}
             <div className="section-eyebrow-heading">
               <span className="section-bullet" />
-              <span>SUPER ADMIN FINANCIAL & OPERATIONS OVERVIEW</span>
+              <span>FINANCIAL & OPERATIONS OVERVIEW</span>
             </div>
 
             <div className="super-admin-financial-overview-panel grid-8">
@@ -703,37 +700,7 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              {/* CARD 9: Settings */}
-              <div
-                className="super-admin-operation-card card-border-teal"
-                onClick={() => setTab('settings')}
-                id="card-settings"
-              >
-                <div className="card-top-row">
-                  <span className="card-category-heading">SETTINGS</span>
-                  <div className="card-mono-icon-container icon-box-teal">
-                    <Settings size={22} />
-                  </div>
-                </div>
-
-                <div className="card-content-body">
-                  <div className="card-large-title">
-                    System Settings
-                  </div>
-                  <div className="card-description-text">
-                    Configure national parameters, thresholds and security rules
-                  </div>
-                </div>
-
-                <div className="card-bottom-row">
-                  <div className="card-action-link">
-                    <span>Configure</span>
-                    <ArrowRight size={14} className="action-arrow" />
-                  </div>
-                </div>
-              </div>
-
-              {/* CARD 10: State & District Offices */}
+              {/* CARD 9: State & District Offices */}
               <div
                 className="super-admin-operation-card card-border-green"
                 onClick={() => setTab('states_districts')}
