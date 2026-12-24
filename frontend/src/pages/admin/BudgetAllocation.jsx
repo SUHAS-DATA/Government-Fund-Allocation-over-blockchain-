@@ -256,39 +256,6 @@ const BudgetAllocation = ({ initialAllocations, initialDepartments, initialSchem
         flexWrap: 'wrap',
         gap: '16px'
       }}>
-        {/* FY Filter Pills */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <Calendar size={14} />
-            <span>FILTER BY FY:</span>
-          </span>
-
-          <button
-            type="button"
-            className={`btn btn-sm ${selectedFY === 'ALL' ? 'btn-primary' : 'btn-secondary'}`}
-            style={{ fontSize: '11px', padding: '4px 10px' }}
-            onClick={() => setSelectedFY('ALL')}
-          >
-            All Cycles ({financialYears.length})
-          </button>
-
-          {financialYears.map((fy) => {
-            const isSelected = selectedFY === fy.year;
-            return (
-              <button
-                key={fy.year}
-                type="button"
-                className={`btn btn-sm ${isSelected ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ fontSize: '11px', padding: '4px 10px' }}
-                onClick={() => setSelectedFY(fy.year)}
-              >
-                <span>FY {fy.year}</span>
-                {fy.status === 'ACTIVE' && <span style={{ fontSize: '9px', marginLeft: '4px', opacity: 0.8 }}>(Active)</span>}
-              </button>
-            );
-          })}
-        </div>
-
         {/* Selected FY Financial Metrics Quick Summary */}
         <div style={{ display: 'flex', gap: '20px', fontSize: '12px' }}>
           <div>
