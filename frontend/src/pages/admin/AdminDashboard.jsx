@@ -20,7 +20,8 @@ import {
   Layers,
   Link2,
   Bell,
-  Settings
+  Settings,
+  FileCheck2
 } from 'lucide-react';
 import API from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
@@ -40,6 +41,7 @@ import StatesDistricts from './StatesDistricts';
 import BlockchainExplorer from '../../components/BlockchainExplorer';
 import ProjectsManagement from '../district/ProjectsManagement';
 import NotificationsPage from '../common/NotificationsPage';
+import AdminAuditReports from './AdminAuditReports';
 import ThemeToggle from '../../components/ThemeToggle';
 
 /**
@@ -107,6 +109,7 @@ const AdminDashboard = () => {
   const [departmentsList, setDepartmentsList] = useState([]);
   const [blockchainStats, setBlockchainStats] = useState({ txCount: 0, connected: true });
   const [schemesList, setSchemesList] = useState([]);
+  const [auditReportsList, setAuditReportsList] = useState([]);
 
   const setTab = (t) => {
     setSearchParams(t === 'overview' ? {} : { tab: t });
@@ -123,13 +126,15 @@ const AdminDashboard = () => {
         allocRes,
         deptRes,
         bcRes,
-        schemesRes
+        schemesRes,
+        auditRes
       ] = await Promise.allSettled([
         API.get(`/admin/dashboard${fyParam}`),
         API.get(`/admin/allocations${fyParam}`),
         API.get(`/admin/departments${fyParam}`),
         API.get('/admin/blockchain-explorer?summary_only=true'),
-        API.get(`/admin/schemes${fyParam}`)
+        API.get(`/admin/schemes${fyParam}`),
+        API.get('/auditor/audit-reports')
       ]);
 
       if (dashRes.status === 'fulfilled' && dashRes.value?.success) {
@@ -154,6 +159,9 @@ const AdminDashboard = () => {
       }
       if (schemesRes.status === 'fulfilled' && schemesRes.value?.success) {
         setSchemesList(schemesRes.value.schemes || []);
+      }
+      if (auditRes.status === 'fulfilled' && auditRes.value?.success) {
+        setAuditReportsList(auditRes.value.reports || []);
       }
     } catch (err) {
       console.error('Error fetching admin telemetry:', err);
@@ -218,6 +226,7 @@ const AdminDashboard = () => {
       case 'users': return 'User Access Control & Permissions';
       case 'states_districts': return 'State & District Offices';
       case 'notifications': return 'National Operational Notifications';
+      case 'audit_reports': return 'Auditor Reports & Findings';
       case 'settings': return 'System Settings & Regional Configuration';
       default: return 'Module Management';
     }
@@ -271,6 +280,7 @@ const AdminDashboard = () => {
               {activeTab === 'monitoring' && <BlockchainExplorer />}
               {activeTab === 'users' && <UserManagement />}
               {activeTab === 'notifications' && <NotificationsPage />}
+              {activeTab === 'audit_reports' && <AdminAuditReports initialReports={auditReportsList} />}
               {(activeTab === 'states_districts' || activeTab === 'settings') && <StatesDistricts />}
             </div>
           </div>
@@ -748,6 +758,36 @@ const AdminDashboard = () => {
                 <div className="card-bottom-row">
                   <div className="card-action-link">
                     <span>Manage Offices</span>
+                    <ArrowRight size={14} className="action-arrow" />
+                  </div>
+                </div>
+              </div>
+
+              {/* CARD 11: Audit Reports */}
+              <div
+                className="super-admin-operation-card card-border-blue"
+                onClick={() => setTab('audit_reports')}
+                id="card-audit-reports"
+              >
+                <div className="card-top-row">
+                  <span className="card-category-heading">AUDIT REPORTS</span>
+                  <div className="card-mono-icon-container icon-box-blue">
+                    <FileCheck2 size={22} />
+                  </div>
+                </div>
+
+                <div className="card-content-body">
+                  <div className="card-large-title">
+                    <AnimatedCounter value={auditReportsList.length} suffix={auditReportsList.length === 1 ? ' Report' : ' Reports'} />
+                  </div>
+                  <div className="card-description-text">
+                    Independent auditor compliance reports, scores and flagged issues
+                  </div>
+                </div>
+
+                <div className="card-bottom-row">
+                  <div className="card-action-link">
+                    <span>View Reports</span>
                     <ArrowRight size={14} className="action-arrow" />
                   </div>
                 </div>
