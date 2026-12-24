@@ -242,6 +242,22 @@ async def submit_audit_report(
     }
     db.audit_reports.insert_one(report_doc)
 
+    # Notify Central Department (SUPER_ADMIN) about the submitted audit report
+    verdict_label = verdict.replace("_", " ").title()
+    findings_suffix = f" Findings: {findings}" if findings else ""
+    db.notifications.insert_one({
+        "recipient_role": "SUPER_ADMIN",
+        "title": f"Auditor Report Submitted: {verdict_label} ({project_id})",
+        "message": (
+            f"Auditor {auditor_name} submitted report {audit_id} for project "
+            f"'{report_doc['project_name']}' ({project_id}) with compliance score "
+            f"{compliance_score}/100 and verdict {verdict_label}.{findings_suffix}"
+        ),
+        "link": "/admin?tab=notifications",
+        "read": False,
+        "created_at": now,
+    })
+
     # Record an immutable entry in audit_logs and blockchain_transactions
     db.audit_logs.insert_one({
         "action": "SUBMIT_AUDIT_REPORT",
